@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar | SecretTravel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos da Home (Airbnb Style) */
+        body {
+            background: #ffffff;
+            overflow-y: auto;
+            display: block;
+            height: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid #ebebeb;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            padding: 8px 20px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .search-bar:hover {
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar span {
+            font-size: 14px;
+            font-weight: 500;
+            padding: 0 16px;
+            border-right: 1px solid #ddd;
+        }
+
+        .search-bar span:last-child {
+            border: none;
+            color: #717171;
+            font-weight: 400;
+        }
+
+        .search-icon {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        /* Filtros de Categoria */
+        .categories-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px 40px;
+            background: white;
+            overflow-x: auto;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #717171;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.2s;
+            min-width: 60px;
+        }
+
+        .category-item:hover,
+        .category-item.active {
+            opacity: 1;
+            color: #000;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+        }
+
+        .category-item i {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        /* Grid de Destinos */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
+            padding: 20px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            cursor: pointer;
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #eee;
+            margin-bottom: 12px;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+        .card-title {
+            font-weight: 600;
+        }
+
+        .card-rating {
+            font-weight: 300;
+        }
+
+        .card-sub {
+            color: #717171;
+            font-size: 14px;
+        }
+
+        .card-price {
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .card-price span {
+            font-weight: 300;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #f7f7f7;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" style="margin-bottom: 0;">Travel Corp <span class="plane">✈️</span></div>
+
+        <div class="search-bar">
+            <span>Qualquer lugar</span>
+            <span>Qualquer semana</span>
+            <span>Hóspedes?</span>
+            <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        </div>
+
+        <button class="btn-logout" onclick="logout()">Sair</button>
+    </header>
+
+    <nav class="categories-nav">
+        <div class="category-item active"><i class="fa-solid fa-umbrella-beach"></i><span>Praias</span></div>
+        <div class="category-item"><i class="fa-solid fa-mountain-sun"></i><span>Vistas</span></div>
+        <div class="category-item"><i class="fa-solid fa-person-swimming"></i><span>Piscinas</span></div>
+        <div class="category-item"><i class="fa-solid fa-snowflake"></i><span>Ártico</span></div>
+        <div class="category-item"><i class="fa-solid fa-fire"></i><span>Em alta</span></div>
+        <div class="category-item"><i class="fa-solid fa-campground"></i><span>Camping</span></div>
+    </nav>
+
+    <main class="destinations-grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80"
+                class="card-img" alt="Praia">
+            <div class="card-info">
+                <span class="card-title">Maldivas, Ásia</span>
+                <span class="card-rating">★ 4.92</span>
+            </div>
+            <p class="card-sub">A 8.432 km de distância</p>
+            <p class="card-price">R$ 1.250 <span>noite</span></p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80"
+                class="card-img" alt="Paris">
+            <div class="card-info">
+                <span class="card-title">Paris, França</span>
+                <span class="card-rating">★ 4.85</span>
+            </div>
+            <p class="card-sub">Próximo à Torre Eiffel</p>
+            <p class="card-price">R$ 890 <span>noite</span></p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80"
+                class="card-img" alt="Suíça">
+            <div class="card-info">
+                <span class="card-title">Zermatt, Suíça</span>
+                <span class="card-rating">★ 4.98</span>
+            </div>
+            <p class="card-sub">Vista para as montanhas</p>
+            <p class="card-price">R$ 2.100 <span>noite</span></p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=500&q=80"
+                class="card-img" alt="Grécia">
+            <div class="card-info">
+                <span class="card-title">Santorini, Grécia</span>
+                <span class="card-rating">★ 4.95</span>
+            </div>
+            <p class="card-sub">Vila de Oia</p>
+            <p class="card-price">R$ 1.540 <span>noite</span></p>
+        </div>
+    </main>
+
+    <script>
+        function logout() {
+            // Limpa o estado se necessário e volta pro login
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+
+</html>
